@@ -3,263 +3,287 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHANTOM STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="PHANTOM STUDIO — платформа для работы с Arduino и ESP32.">
+<title>PHANTOM STUDIO — Arduino & ESP32</title>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:#070b16;color:#eef4ff;
- font-family:Arial,sans-serif;
+:root{
+ --bg:#080d19;--panel:#101a2d;--blue:#36a2ff;
+ --light:#8bcaff;--muted:#a9bad3;--border:#203b60;
 }
-.container{width:min(1000px,92%);margin:auto}
-header{
- padding:65px 0 45px;text-align:center;
- background:radial-gradient(ellipse at top,#163c70,transparent 70%);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ margin:0;background:var(--bg);color:#f3f7ff;
+ font-family:Arial,Helvetica,sans-serif;
+}
+a{color:inherit}
+.container{width:min(1100px,92%);margin:auto}
+.hero{
+ padding:95px 0 75px;text-align:center;
+ background:radial-gradient(ellipse at 50% 0%,#174b86 0%,#0b1930 42%,transparent 75%);
 }
 .logo{
- font-size:clamp(38px,8vw,68px);font-weight:900;
- letter-spacing:4px;color:#65b5ff;
- text-shadow:0 0 30px #168cff88;
+ font-size:clamp(38px,8vw,76px);font-weight:900;
+ letter-spacing:5px;color:#72bdff;
+ text-shadow:0 0 35px #168cff99;
 }
-.subtitle{color:#a5bad8;letter-spacing:3px;margin-top:12px}
-nav{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:10px;padding:15px 0;
- position:sticky;top:0;background:#080e1bf2;
- border-bottom:1px solid #1d3558;z-index:5;
-}
-nav a{
- color:#bcd3f1;text-decoration:none;padding:9px 13px;
- border-radius:8px;font-size:14px;
-}
-nav a:hover{background:#17345b;color:white}
-main{padding:25px 0 60px}
-.card{
- background:#101a2d;border:1px solid #24446e;
- border-radius:17px;padding:27px;margin:20px 0;
- box-shadow:0 12px 35px #0004;
-}
-h2{color:#70bbff;margin-top:0}
-h3{color:#8bc9ff}
-p,li{color:#bac9df;line-height:1.7}
-ul,ol{padding-left:23px}
-.download{
- display:block;text-align:center;padding:17px;
- margin-top:22px;border-radius:11px;
- background:linear-gradient(90deg,#0879ee,#19a5ff);
+.tagline{color:#b4c9e6;letter-spacing:3px;margin-top:16px}
+.hero p{max-width:650px;margin:25px auto;color:var(--muted);line-height:1.8}
+.button{
+ display:inline-block;padding:16px 27px;border-radius:11px;
+ background:linear-gradient(100deg,#0879ee,#25aaff);
  color:white;text-decoration:none;font-weight:bold;
- box-shadow:0 0 25px #0879ee44;
+ box-shadow:0 0 28px #168cff55;transition:.2s;
+ border:0;cursor:pointer;
 }
-.download:hover{filter:brightness(1.15)}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;
+.button:hover{transform:translateY(-3px);filter:brightness(1.13)}
+nav{
+ position:sticky;top:0;z-index:10;
+ background:#080d19ee;backdrop-filter:blur(14px);
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
 }
-.feature{
- background:#0b1425;border:1px solid #1d3558;
- border-radius:13px;padding:19px;
+.nav-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:12px 0}
+nav a{text-decoration:none;color:#b8cce8;padding:10px 12px;border-radius:8px;font-size:14px}
+nav a:hover{background:#18375d;color:white}
+main{padding:25px 0 65px}
+.section{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:30px;margin:22px 0;
+ box-shadow:0 15px 40px #0003;
 }
+h2{font-size:26px;color:var(--light);margin:0 0 20px}
+h3{color:#8bcaff}
+p,li{color:var(--muted);line-height:1.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tile{
+ background:#0b1425;border:1px solid #1e385b;
+ border-radius:13px;padding:21px;
+}
+.tile h3{margin-top:0}
+.download-section{text-align:center}
+.download-section .button{display:block;max-width:430px;margin:25px auto 10px}
+.small{font-size:13px;color:#8196b5}
 .step{
- margin:16px 0;padding:17px;
- background:#0b1425;border-left:3px solid #278fff;
- border-radius:8px;
+ padding:18px;margin:15px 0;
+ background:#0b1425;border-left:3px solid var(--blue);
+ border-radius:9px;
 }
+.step h3{margin:0 0 8px}
 .note{
- padding:14px;background:#172b45;
- border-radius:9px;color:#c5dafa;
+ padding:15px;background:#172b45;
+ border:1px solid #294c75;border-radius:10px;
+ color:#c8dcf5;line-height:1.7;
 }
-code{
- color:#8dcaff;background:#07101e;
- padding:3px 6px;border-radius:5px;
+footer{text-align:center;padding:35px 10px;color:#7187a5;border-top:1px solid var(--border)}
+@media(max-width:600px){
+ .hero{padding:65px 0 50px}
+ .section{padding:21px}
+ .nav-inner{gap:0}
+ nav a{font-size:12px;padding:9px}
 }
-footer{text-align:center;color:#71849f;padding:30px}
 </style>
 </head>
 <body>
 
-<header>
+<header class="hero">
  <div class="container">
   <div class="logo">PHANTOM STUDIO</div>
-  <div class="subtitle">ARDUINO & ESP32 CONTROL PLATFORM</div>
-  <p>Единая среда для работы с микроконтроллерами, проектами и прошивками.</p>
+  <div class="tagline">ARDUINO • ESP32 • ELECTRONICS</div>
+  <p>
+   Единая платформа для работы с микроконтроллерами,
+   электронными проектами и инструментами разработки.
+  </p>
+  <a class="button" href="#download">СКАЧАТЬ ПРОГРАММУ</a>
  </div>
 </header>
 
 <nav>
- <a href="#about">О программе</a>
- <a href="#features">Возможности</a>
- <a href="#download">Скачать</a>
- <a href="#install">Установка</a>
- <a href="#manual">Инструкция</a>
- <a href="#errors">Ошибки</a>
+ <div class="container nav-inner">
+  <a href="#about">О программе</a>
+  <a href="#features">Возможности</a>
+  <a href="#download">Скачать</a>
+  <a href="#install">Установка</a>
+  <a href="#guide">Инструкция</a>
+  <a href="#support">Помощь</a>
+ </div>
 </nav>
 
 <main class="container">
 
-<section class="card" id="about">
+<section class="section" id="about">
  <h2>О PHANTOM STUDIO</h2>
  <p>
-  PHANTOM STUDIO — платформа для удобной работы с электронными
-  проектами и микроконтроллерами. Программа предназначена не только
-  для ESP32, но и для плат Arduino.
+  PHANTOM STUDIO — программная платформа для работы
+  с микроконтроллерами и электронными проектами.
+  Она предназначена для пользователей Arduino и ESP32,
+  которым важно иметь удобное рабочее пространство.
  </p>
  <p>
-  Здесь можно организовывать проекты, работать с подключёнными
-  платами, использовать инструменты программы и управлять
-  процессом разработки.
+  Здесь собраны сведения о программе, загрузка сборки,
+  инструкция по установке и руководство пользователя.
  </p>
 </section>
 
-<section class="card" id="features">
+<section class="section" id="features">
  <h2>Возможности платформы</h2>
  <div class="grid">
-  <div class="feature">
+  <div class="tile">
    <h3>Arduino</h3>
    <p>Работа с совместимыми платами Arduino и проектами на их основе.</p>
   </div>
-  <div class="feature">
+  <div class="tile">
    <h3>ESP32</h3>
-   <p>Инструменты для работы с семейством микроконтроллеров ESP32.</p>
+   <p>Работа с платами семейства ESP32 и соответствующими проектами.</p>
   </div>
-  <div class="feature">
-   <h3>Управление платами</h3>
-   <p>Подключение устройств, выбор порта и работа с платами.</p>
+  <div class="tile">
+   <h3>Подключение устройств</h3>
+   <p>Сведения о подключении плат через USB и выборе COM-порта.</p>
   </div>
-  <div class="feature">
-   <h3>Проекты</h3>
-   <p>Удобная организация и запуск проектов.</p>
+  <div class="tile">
+   <h3>Работа с проектами</h3>
+   <p>Организация проектов и использование доступных инструментов.</p>
   </div>
-  <div class="feature">
+  <div class="tile">
    <h3>Настройки</h3>
-   <p>Параметры программы и инструменты для настройки рабочего процесса.</p>
+   <p>Настройка рабочего пространства и параметров программы.</p>
   </div>
-  <div class="feature">
-   <h3>Интерфейс</h3>
-   <p>Все основные функции собраны в одном месте.</p>
+  <div class="tile">
+   <h3>Руководство</h3>
+   <p>Пошаговые инструкции для установки и первого запуска.</p>
   </div>
  </div>
 </section>
 
-<section class="card" id="download">
+<section class="section download-section" id="download">
  <h2>Скачать PHANTOM STUDIO</h2>
- <p>
-  Версия: v44<br>
-  Платформа: Windows 10 / Windows 11<br>
-  Формат: ZIP-архив
- </p>
- <a class="download"
-    href="./PHANTOM_STUDIO_v44_Settings_Welcome.zip"
-    download>
-  СКАЧАТЬ PHANTOM STUDIO
+ <p>Сборка v44 · Windows 10 / Windows 11 · ZIP</p>
+
+ <a class="button"
+ href="https://github.com/sokovegor-jpg/phantom-studio/raw/refs/heads/main/PHANTOM_STUDIO_v44_Settings_Welcome.zip">
+ СКАЧАТЬ PHANTOM STUDIO
  </a>
- <p class="note">
-  После скачивания распакуйте ZIP-архив. Не запускайте программу
-  прямо из архива.
+
+ <p class="small">
+  Нажатие на кнопку начинает загрузку архива.
+  Сам сайт остаётся открытым.
  </p>
 </section>
 
-<section class="card" id="install">
- <h2>Как скачать и установить программу</h2>
+<section class="section" id="install">
+ <h2>Установка программы</h2>
 
  <div class="step">
   <h3>Шаг 1. Скачивание</h3>
-  <p>Нажмите кнопку «Скачать PHANTOM STUDIO» выше.
-  Дождитесь окончания загрузки ZIP-архива.</p>
+  <p>Нажмите кнопку скачивания на этой странице и дождитесь,
+  пока браузер загрузит ZIP-архив.</p>
  </div>
 
  <div class="step">
-  <h3>Шаг 2. Поиск архива</h3>
-  <p>Откройте папку «Загрузки» в Windows и найдите скачанный
-  файл PHANTOM STUDIO.</p>
+  <h3>Шаг 2. Найдите архив</h3>
+  <p>Откройте папку «Загрузки» в Windows и найдите скачанный ZIP-файл.</p>
  </div>
 
  <div class="step">
-  <h3>Шаг 3. Распаковка</h3>
-  <p>Нажмите на ZIP-файл правой кнопкой мыши и выберите
-  «Извлечь всё». Укажите папку и подтвердите распаковку.</p>
+  <h3>Шаг 3. Распакуйте архив</h3>
+  <p>Нажмите на архив правой кнопкой мыши и выберите
+  «Извлечь всё». Дождитесь окончания распаковки.</p>
  </div>
 
  <div class="step">
-  <h3>Шаг 4. Первый запуск</h3>
-  <p>Откройте распакованную папку и найдите файл запуска программы.
-  Запустите его, если он предусмотрен в архиве.</p>
+  <h3>Шаг 4. Откройте папку</h3>
+  <p>Перейдите в распакованную папку и найдите предусмотренный
+  сборкой файл запуска или установщик.</p>
+ </div>
+
+ <div class="step">
+  <h3>Шаг 5. Первый запуск</h3>
+  <p>Запустите программу согласно составу сборки.
+  Если Windows показывает предупреждение безопасности,
+  сначала проверьте происхождение и содержимое файла.</p>
  </div>
 
  <div class="note">
-  Важно: точный способ запуска зависит от состава конкретной сборки.
-  Если в архиве есть отдельный установщик, используйте его инструкцию.
+  Примечание: конкретный установщик, имя EXE-файла и дополнительные
+  требования зависят от содержимого сборки v44.
  </div>
 </section>
 
-<section class="card" id="manual">
- <h2>Инструкция по использованию</h2>
+<section class="section" id="guide">
+ <h2>Руководство пользователя</h2>
 
  <div class="step">
-  <h3>1. Запуск программы</h3>
-  <p>Откройте PHANTOM STUDIO. После запуска ознакомьтесь с главным
-  меню и доступными разделами.</p>
+  <h3>1. Запуск и главное меню</h3>
+  <p>Откройте PHANTOM STUDIO и ознакомьтесь с главным меню.
+  Выберите нужный раздел программы.</p>
  </div>
 
  <div class="step">
-  <h3>2. Подключение платы</h3>
-  <p>Подключите Arduino или ESP32 к компьютеру через USB.
-  Используйте исправный кабель с передачей данных.</p>
+  <h3>2. Подключение Arduino или ESP32</h3>
+  <p>Подключите плату к компьютеру через USB.
+  Используйте кабель, который поддерживает передачу данных.</p>
  </div>
 
  <div class="step">
-  <h3>3. Выбор COM-порта</h3>
-  <p>Откройте список доступных портов в программе и выберите порт,
-  соответствующий подключённой плате. В Windows его также можно
-  посмотреть в диспетчере устройств.</p>
+  <h3>3. Проверка COM-порта</h3>
+  <p>Откройте диспетчер устройств Windows и найдите подключённую
+  плату в разделе портов. Запомните номер COM-порта.</p>
  </div>
 
  <div class="step">
-  <h3>4. Выбор устройства</h3>
-  <p>Выберите нужную модель платы и соответствующие настройки,
-  если программа предоставляет такие параметры.</p>
+  <h3>4. Выбор платы и порта</h3>
+  <p>Если в программе есть соответствующие настройки,
+  выберите модель платы и найденный COM-порт.</p>
  </div>
 
  <div class="step">
   <h3>5. Работа с проектом</h3>
-  <p>Откройте или создайте проект, настройте его параметры
-  и используйте доступные инструменты PHANTOM STUDIO.</p>
+  <p>Откройте нужный проект и используйте доступные функции
+  программы для работы с ним.</p>
  </div>
 
  <div class="step">
-  <h3>6. Загрузка скетча</h3>
-  <p>Если в вашей сборке предусмотрена загрузка прошивки,
-  проверьте выбранную плату и порт, затем используйте функцию
-  загрузки. Дождитесь завершения процесса.</p>
+  <h3>6. Загрузка программы в плату</h3>
+  <p>Если сборка поддерживает загрузку скетчей, проверьте
+  выбранную плату и порт, затем запустите загрузку
+  предусмотренной кнопкой и дождитесь завершения.</p>
  </div>
 
  <div class="note">
-  Названия кнопок и доступные функции могут отличаться
-  в зависимости от версии программы и подключённой платы.
+  Названия пунктов меню и доступные функции могут отличаться
+  в зависимости от версии и конфигурации PHANTOM STUDIO.
  </div>
 </section>
 
-<section class="card" id="errors">
- <h2>Решение распространённых проблем</h2>
+<section class="section" id="support">
+ <h2>Помощь и устранение ошибок</h2>
 
- <h3>Плата не отображается</h3>
- <p>Проверьте USB-кабель, USB-разъём и наличие драйвера
- USB-UART для вашей платы.</p>
+ <h3>Плата не определяется</h3>
+ <p>Проверьте USB-кабель, разъём и наличие нужного драйвера.</p>
 
- <h3>COM-порт не найден</h3>
- <p>Откройте диспетчер устройств Windows, отключите и снова
- подключите плату, чтобы определить появившийся порт.</p>
+ <h3>COM-порт отсутствует</h3>
+ <p>Переподключите плату и проверьте диспетчер устройств Windows.</p>
 
- <h3>Не загружается прошивка</h3>
- <p>Проверьте правильность выбора платы и COM-порта.
- Закройте другие программы, которые могут использовать порт.</p>
+ <h3>Не удаётся загрузить скетч</h3>
+ <p>Проверьте модель платы, COM-порт и настройки загрузки.</p>
 
  <h3>Программа не запускается</h3>
- <p>Убедитесь, что архив полностью распакован и необходимые
- файлы находятся в одной папке. Проверьте требования сборки.</p>
+ <p>Убедитесь, что архив полностью распакован и все файлы сборки
+ находятся на своих местах. Проверьте системные требования.</p>
+
+ <h3>Браузер или Windows предупреждает о файле</h3>
+ <p>Не отключайте защиту. Проверьте файл антивирусом и убедитесь,
+ что архив получен из доверенного источника.</p>
 </section>
+
+</main>
 
 <footer>
  PHANTOM STUDIO © 2026<br>
  Arduino & ESP32 Control Platform
 </footer>
+
+</body>
+</html>
