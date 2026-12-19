@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHANTOM STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#070b14;
+ color:#edf4ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 8%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #182a43;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#168cff}
+.badge{
+ color:#42b4ff;border:1px solid #1765a5;
+ padding:8px 13px;border-radius:20px;font-size:12px;
+}
+main{max-width:1000px;margin:90px auto;padding:20px}
+.hero{text-align:center}
+.eyebrow{color:#269cff;letter-spacing:5px;font-size:12px}
+h1{font-size:clamp(42px,8vw,76px);margin:20px 0}
+h1 span{color:#168cff;text-shadow:0 0 30px #087cff}
+.subtitle{color:#94a9c5;font-size:18px;line-height:1.7}
+.card{
+ max-width:650px;margin:55px auto;
+ padding:35px;border:1px solid #19416b;
+ border-radius:20px;
+ background:linear-gradient(145deg,#101d31,#0a1220);
+ box-shadow:0 0 50px #087cff18;
+}
+.card h2{margin-top:0}
+.info{color:#9db1ca;line-height:2}
+.download{
+ display:block;text-align:center;
+ background:linear-gradient(90deg,#087cff,#16b8ff);
+ color:white;text-decoration:none;
+ padding:17px;border-radius:10px;
+ font-weight:bold;letter-spacing:2px;
+ margin-top:25px;
+}
+.download:hover{filter:brightness(1.2)}
+.features{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;margin-top:55px
+}
+.feature{
+ background:#0d1727;border:1px solid #1a304b;
+ border-radius:14px;padding:22px
+}
+.feature p{color:#91a5bf;line-height:1.6}
+footer{text-align:center;color:#637994;padding:35px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PHANTOM <span>STUDIO</span></div>
+ <div class="badge">ESP32 DEVELOPMENT</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">CREATE · BUILD · CONTROL</div>
+  <h1>PHANTOM <span>STUDIO</span></h1>
+  <p class="subtitle">
+   Твоя мастерская для разработки, настройки<br>
+   и прошивки устройств ESP32.
+  </p>
+ </section>
+
+ <section class="card">
+  <h2>Скачать PHANTOM STUDIO</h2>
+  <p class="info">
+   Платформа для работы с ESP32.<br>
+   Версия: ожидает публикации<br>
+   Система: Windows 10 / Windows 11<br>
+   Формат: ZIP
+  </p>
+  <a class="download" href="#" onclick="alert('Файл программы пока не загружен. Скоро появится!');return false;">
+   СКОРО БУДЕТ ДОСТУПНО
+  </a>
+ </section>
+
+ <h2 style="text-align:center">ВОЗМОЖНОСТИ</h2>
+ <section class="features">
+  <div class="feature">
+   <h3>ESP32</h3>
+   <p>Работа с платами и проектами ESP32.</p>
+  </div>
+  <div class="feature">
+   <h3>Прошивка</h3>
+   <p>Удобная подготовка и загрузка прошивок.</p>
+  </div>
+  <div class="feature">
+   <h3>Настройки</h3>
+   <p>Инструменты и настройки в одном месте.</p>
+  </div>
+ </section>
+</main>
+<footer>PHANTOM STUDIO · 2026</footer>
+</body>
+</html>
